@@ -1,41 +1,84 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
-<meta name="description" content="MORI Brain Core — public visual showcase"><title>MORI BRAIN CORE | Public Showcase</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="description" content="MORI AI Bridge — detailed public architecture visualization">
+<title>MORI AI BRIDGE | Neural Architecture</title>
 <style>
-:root{color-scheme:dark;--bg:#070c14;--text:#eaf2fa;--muted:#9eafc2}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#203b59 0,transparent 45%),#070c14;color:var(--text);font:15px/1.8 Tahoma,"Segoe UI",sans-serif}
-main{width:min(1080px,100%);margin:auto;padding:28px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;display:grid;place-items:center;border:1px solid #78a8c7;border-radius:15px;background:linear-gradient(145deg,#24405c,#29233f);font-weight:900;font-size:23px;box-shadow:0 0 24px #65bfff22}
-h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:12px}.view{border:1px solid #52718d;border-radius:99px;padding:5px 13px;color:#c5d9e8;font-size:12px;background:#102033}
-.hero{padding:18px 22px;border:1px solid #3a526d;border-radius:18px;background:linear-gradient(110deg,#172b41,#121d30 65%,#211e30);box-shadow:0 16px 40px #0005}.hero h2{margin:0 0 4px;font-size:19px}.hero p{margin:0;color:#b9c9d8;font-size:13px}
-.scene{position:relative;isolation:isolate;overflow:hidden;min-height:470px;margin:20px 0;border:1px solid #405d78;border-radius:25px;background:radial-gradient(ellipse at 50% 49%,#1b3855 0,#0d1b2c 42%,#080f19 100%);display:grid;place-items:center;box-shadow:0 20px 60px #0008,inset 0 0 80px #79b8df0c}
-.scene:before,.scene:after{content:"";position:absolute;inset:-20%;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 24%,#d4f4ff 98%,transparent),radial-gradient(1px 1px at 78% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 65% 72%,#c9b2ff 98%,transparent),radial-gradient(1px 1px at 31% 83%,#fff 98%,transparent),radial-gradient(1px 1px at 90% 55%,#64cfff 98%,transparent);background-size:190px 160px;opacity:.28;animation:drift 55s linear infinite}
-.scene:after{background-size:270px 230px;opacity:.13;animation-direction:reverse;animation-duration:75s}
-.caption{position:absolute;top:17px;right:20px;z-index:5;padding:4px 11px;border:1px solid #6abaff38;border-radius:20px;background:#07172ac9;color:#c4e6ff;font-size:11px;letter-spacing:1px}
-.core{position:relative;width:min(88vw,440px);height:350px;display:grid;place-items:center;transform:rotateX(8deg) rotateY(-5deg);filter:drop-shadow(0 0 22px #4e8fb044);z-index:2}
-.brain{position:relative;width:260px;height:205px;transform:translateZ(28px);border-radius:49% 51% 47% 53%;background:radial-gradient(ellipse at 32% 28%,#e9f5fa 0,#9dc8dc 10%,#5f9fbe 23%,#68628e 48%,#393b62 70%,#15243a 100%);box-shadow:0 0 12px #9dc8dc99,0 0 30px #5984a766,0 0 58px #746b9b44,inset -16px -18px 30px #0a1426,inset 10px 8px 22px #e2f5ff66;animation:pulse 6s ease-in-out infinite}
-.brain:before,.brain:after{content:"";position:absolute;inset:-14px -24px;border:1px solid #9fc8d888;border-radius:48% 52% 43% 57%;box-shadow:0 0 10px #6e9bb455;transform:rotate(28deg)}
-.brain:after{inset:-27px -38px;border-color:#a99ac477;transform:rotate(-34deg);animation:spin 30s linear infinite}
-.brain svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 4px #d9f6ff33)}.midline{position:absolute;left:50%;top:12%;height:76%;border-left:2px solid #1b365399;z-index:2}
-.mark{position:absolute;z-index:4;width:78px;height:78px;display:grid;place-items:center;border:1px solid #b4d2e0;border-radius:25px;background:radial-gradient(circle,#4d7898,#222b48 72%);box-shadow:0 0 18px #76b4d088,0 0 38px #8272b044;transform:rotate(45deg)}.mark span{transform:rotate(-45deg);font-size:39px;font-weight:900;color:#e8faff;text-shadow:0 0 14px #83d9ff}
-.orbit{position:absolute;width:340px;height:130px;border:1px solid #82b4ce66;border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);animation:orbit 18s linear infinite}
-.orbit.two{width:370px;height:170px;border-color:#a89ac866;transform:rotateX(72deg) rotateZ(54deg);animation-duration:25s;animation-direction:reverse}.orbit.three{width:285px;height:205px;border-color:#c5a77b55;transform:rotateX(62deg) rotateZ(8deg);animation-duration:32s}
-.orbit i{position:absolute;top:50%;left:-4px;width:8px;height:8px;border-radius:50%;background:#b7d5df;box-shadow:0 0 8px 2px #78aabd88}
-.agent{position:absolute;z-index:3;display:grid;place-items:center;width:40px;height:40px;border:1px solid #607f9b;border-radius:13px;background:#152235;color:#e0e9f1;font-size:10px;font-weight:bold;box-shadow:0 0 9px #47718a55;animation:glow 5s ease-in-out infinite}
-.a1{top:20%;left:17%}.a2{top:15%;right:19%;animation-delay:.7s}.a3{top:52%;left:8%;animation-delay:1.4s}.a4{top:57%;right:8%;animation-delay:2.1s}.a5{bottom:19%;left:24%;animation-delay:2.8s}.a6{bottom:18%;right:24%;animation-delay:3.5s}
-.label{position:absolute;z-index:5;bottom:17px;padding:7px 17px;border:1px solid #5b9ddc38;border-radius:14px;background:#071426bb;text-align:center;letter-spacing:1.6px;font-size:12px;font-weight:800;text-shadow:0 0 18px #399fff}.label small{display:block;color:#9eb8d9;font-size:11px;font-weight:400;letter-spacing:0}
-.info{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{padding:14px 16px;border:1px solid #293d54;border-radius:15px;background:linear-gradient(150deg,#111d2b,#0d1622)}.tile b{display:block;font-size:13px}.tile span{color:var(--muted);font-size:12px}
-footer{text-align:center;color:#71849a;font-size:11px;margin-top:22px}
-@keyframes pulse{0%,100%{transform:translateZ(28px) scale(.97);filter:brightness(.94)}50%{transform:translateZ(28px) scale(1.035);filter:brightness(1.12)}}@keyframes spin{to{rotate:360deg}}@keyframes orbit{to{rotate:360deg}}@keyframes drift{to{transform:translate3d(35px,-25px,0)}}@keyframes glow{0%,100%{box-shadow:0 0 8px #47718a44;transform:scale(.97)}50%{box-shadow:0 0 16px #75bce477;transform:scale(1.05)}}
-@media(max-width:650px){main{padding:18px 12px 32px}.scene{min-height:390px}.core{transform:scale(.78) rotateX(8deg) rotateY(-5deg)}.agent{width:34px;height:34px}.a1{left:6%}.a2{right:6%}.info{grid-template-columns:1fr}.hero{padding:16px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
-</style></head><body><main>
-<header class="top"><div class="brand"><div class="logo">M</div><div><h1>MORI BRAIN CORE</h1><div class="sub">A visual identity · Public showcase</div></div></div><div class="view">● فقط مشاهده · View only</div></header>
-<section class="hero"><h2>هستهٔ بصری MORI</h2><p>نمایش عمومیِ طراحی و هویت بصری هسته؛ بدون اتصال به موتور اجرایی یا سامانهٔ محلی.</p></section>
-<section class="scene" aria-label="Animated MORI brain core visual"><div class="caption">NEURAL CORE · VISUAL MODE</div><div class="agent a1">GPT</div><div class="agent a2">CLAUDE</div><div class="agent a3">TARS</div><div class="agent a4">GEM</div><div class="agent a5">GISOO</div><div class="agent a6">LOCAL</div>
-<div class="core"><div class="orbit"><i></i></div><div class="orbit two"><i></i></div><div class="orbit three"><i></i></div><div class="brain"><svg viewBox="0 0 360 230" aria-hidden="true"><g fill="none" stroke="#d7f3ff" stroke-width="2.1" stroke-linecap="round" opacity=".58"><path d="M177 29C155 8 127 17 117 35 91 23 68 39 70 61 43 65 34 88 48 108 31 127 42 150 61 158 54 183 76 199 97 190 109 215 137 218 157 199 167 211 174 207 179 196"/><path d="M183 29C205 8 233 17 243 35 269 23 292 39 290 61 317 65 326 88 312 108 329 127 318 150 299 158 306 183 284 199 263 190 251 215 223 218 203 199 193 211 186 207 181 196"/><path d="M91 59c18-12 33-1 27 14-7 16 11 22 22 10 13-14 28-5 24 11-4 14 12 21 24 10"/><path d="M269 59c-18-12-33-1-27 14 7 16-11 22-22 10-13-14-28-5-24 11 4 14-12 21-24 10"/><path d="M76 111c16-11 31-4 29 11-2 14 14 20 25 8 11-12 25-6 22 9-3 13 10 20 24 11"/><path d="M284 111c-16-11-31-4-29 11 2 14-14 20-25 8-11-12-25-6-22 9 3 13-10 20-24 11"/><path d="M110 170c16-12 31-3 28 11-2 12 13 18 24 8 M250 170c-16-12-31-3-28 11 2 12-13 18-24 8"/></g><path d="M180 24c-4 35 4 57 0 88-4 30 4 55 0 91" stroke="#1b3653" stroke-width="4" fill="none"/></svg><div class="midline"></div></div><div class="mark"><span>M</span></div></div>
-<div class="label">MORI BRAIN CORE<small>Public visual · No live system connection</small></div></section>
-<section class="info"><div class="tile"><b>نمایش عمومی</b><span>فقط تصویر و انیمیشن؛ بدون کنترل یا ورود.</span></div><div class="tile"><b>بدون اتصال محلی</b><span>هیچ API یا سرویس لپ‌تاپ فراخوانی نمی‌شود.</span></div><div class="tile"><b>بدون اطلاعات محرمانه</b><span>بدون کلید، فایل، telemetry یا دادهٔ شخصی.</span></div></section>
-<footer>MORI BRAIN CORE · Static public showcase · View only</footer></main></body></html>
+:root{color-scheme:dark;--bg:#060b13;--panel:#0d1725;--line:#29435c;--text:#eaf4ff;--muted:#91a9bf;--cyan:#62d8ef;--blue:#6c9cff;--violet:#b28aff;--gold:#e7bd77;--green:#73d6ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1a3856 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.8 Tahoma,"Segoe UI",sans-serif}
+main{width:min(1200px,100%);margin:auto;padding:22px 16px 54px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;display:grid;place-items:center;border:1px solid #6abbd2;border-radius:15px;background:linear-gradient(145deg,#193c58,#30264d);font-size:24px;font-weight:900;box-shadow:0 0 25px #56c9ed33}h1{font-size:20px;line-height:1.3;margin:0;letter-spacing:1px}.sub{color:var(--muted);font-size:11px}.tag{border:1px solid #42627c;background:#0d2032;color:#b9eaff;padding:5px 12px;border-radius:30px;font-size:11px}
+.hero{margin:22px 0 16px;padding:20px 22px;border:1px solid #35516b;border-radius:20px;background:linear-gradient(110deg,#142c42,#111d30 65%,#211c36);box-shadow:0 16px 45px #0005}.hero h2{margin:0 0 5px;font-size:21px}.hero p{margin:0;color:#b8cadd;font-size:13px}
+.notice{display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:11px 14px;border:1px solid #725a34;border-radius:13px;background:#251d12;color:#e9d5ad;font-size:12px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:25px 2px 12px}.section-title h3{margin:0;font-size:16px}.section-title span{color:var(--muted);font-size:11px}
+.canvas{position:relative;overflow:hidden;border:1px solid #34516d;border-radius:22px;background:radial-gradient(ellipse at 50% 45%,#122b42,#091522 62%,#070d16);padding:18px;box-shadow:inset 0 0 65px #63bde90c,0 18px 50px #0006}
+.canvas:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(1px 1px at 12% 20%,#fff 99%,transparent),radial-gradient(1px 1px at 80% 34%,#9eeaff 99%,transparent),radial-gradient(1px 1px at 60% 82%,#c9a8ff 99%,transparent);background-size:140px 130px}
+.arch{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:12px;align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:10px;justify-content:center}.node{position:relative;text-align:center;padding:12px 10px;border:1px solid #38536c;border-radius:14px;background:linear-gradient(145deg,#13263a,#0c1725);box-shadow:0 8px 20px #0004;cursor:pointer;transition:.2s}.node:hover,.node.active{border-color:var(--cyan);box-shadow:0 0 0 1px #62d8ef33,0 0 24px #62d8ef22;transform:translateY(-2px)}.node b{display:block;font-size:13px}.node small{display:block;color:var(--muted);font-size:10px}.node .state{display:inline-block;margin-top:5px;padding:1px 8px;border-radius:20px;font-size:9px;background:#142b36;color:#8ee4c5;border:1px solid #315d58}
+.core-wrap{display:flex;align-items:center;justify-content:center;min-height:320px;position:relative}.core{position:relative;width:min(100%,330px);aspect-ratio:1/1;display:grid;place-items:center}.ring{position:absolute;border:1px solid #6acde877;border-radius:50%;inset:4%;animation:rotate 34s linear infinite}.ring.r2{inset:12%;border-color:#b28aff88;animation-duration:26s;animation-direction:reverse}.ring.r3{inset:21%;border-style:dashed;border-color:#e7bd7777;animation-duration:44s}.ring:after{content:"";position:absolute;top:10%;left:10%;width:7px;height:7px;border-radius:50%;background:#c9f8ff;box-shadow:0 0 14px 4px #63d8ef88}
+.core-center{position:relative;z-index:2;width:47%;aspect-ratio:1;border-radius:48% 52% 50% 48%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 28%,#c5f6ff,#438caf 22%,#514d82 57%,#15253e 82%);border:1px solid #c3f1ff;box-shadow:0 0 20px #75d8efaa,0 0 60px #7d72ce66,inset -12px -15px 25px #091528;animation:breathe 5s ease-in-out infinite}.core-center strong{font-size:26px;text-shadow:0 0 14px #b6f5ff}.core-center small{display:block;font-size:9px;letter-spacing:1px;color:#e2f8ff}.pulse{position:absolute;inset:0;border:1px solid #70d7ef66;border-radius:50%;animation:pulse 3.8s ease-out infinite}.pulse.p2{animation-delay:1.9s}
+.flow-label{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#9ebbd2;font-size:10px;letter-spacing:1px}
+.lower{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}.layer{padding:13px;border:1px solid #2d465f;border-radius:14px;background:linear-gradient(145deg,#101e2d,#0b1420)}.layer b{display:block;font-size:12px}.layer p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.detail{margin-top:12px;min-height:90px;padding:15px 17px;border:1px solid #34516d;border-radius:15px;background:#0c1826}.detail h4{margin:0 0 4px;font-size:14px;color:#bdeeff}.detail p{margin:0;color:#b5c8da;font-size:12px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.step{position:relative;padding:13px 10px;border:1px solid #304b64;border-radius:13px;background:#0d1a29;text-align:center}.step b{display:block;font-size:12px}.step small{font-size:10px;color:var(--muted)}.step:not(:last-child):after{content:"←";position:absolute;left:-12px;top:30%;color:var(--cyan);font-size:17px;z-index:2}
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.status{padding:13px;border:1px solid #2b435a;border-radius:14px;background:#0d1825}.status b{display:block;font-size:12px}.status span{font-size:10px;color:var(--muted)}.pill{display:inline-block;margin-top:6px;border-radius:20px;padding:2px 8px;font-size:9px;border:1px solid #426e60;color:#8ee4c5;background:#102720}.pill.warn{border-color:#80633c;color:#f0d39d;background:#2a2115}.pill.info{border-color:#405e83;color:#b6d6ff;background:#14243a}
+.footer{margin-top:24px;text-align:center;color:#728ba1;font-size:10px}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin:12px 2px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:5px;background:var(--cyan)}
+@keyframes rotate{to{transform:rotate(360deg)}}@keyframes breathe{0%,100%{transform:scale(.96);filter:brightness(.95)}50%{transform:scale(1.04);filter:brightness(1.16)}}@keyframes pulse{0%{transform:scale(.62);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+@media(max-width:760px){main{padding:16px 11px 35px}.arch{grid-template-columns:1fr 1fr}.core-wrap{grid-column:1/-1;grid-row:1;min-height:280px}.stack.left{grid-column:1;grid-row:2}.stack.right{grid-column:2;grid-row:2}.lower{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.step:not(:last-child):after{content:"↓";left:50%;top:auto;bottom:-18px}.status-grid{grid-template-columns:1fr}.hero{padding:16px}.core{max-width:280px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand"><div class="logo">M</div><div><h1>MORI AI BRIDGE</h1><div class="sub">NEURAL ARCHITECTURE · PUBLIC VISUALIZATION</div></div></div><div class="tag">● نمای معماری مفصل · نسخه عمومی</div></header>
+<section class="hero"><h2>نقشهٔ عصبی و مفصل‌های ارتباطی MORI</h2><p>نمای چندلایه از هسته هماهنگی، عامل‌های هوش مصنوعی، حافظه، مسیریابی، کنترل اجرا و نظارت. برای دیدن توضیح هر بخش، روی گره‌های معماری بزن.</p></section>
+<div class="notice"><strong>ⓘ</strong><span>این صفحه یک تصویرسازی عمومی و متحرک از معماری پروژه است؛ داده‌های زنده لپ‌تاپ یا API را نمی‌خواند. وضعیت‌ها بر اساس آخرین گزارش ثبت‌شده‌اند و لحظه‌ای نیستند. هیچ کلید یا داده محرمانه‌ای در این صفحه قرار ندارد.</span></div>
+<div class="section-title"><h3>01 / نقشهٔ کلی هسته</h3><span>INTERACTIVE SYSTEM MAP</span></div>
+<section class="canvas">
+<div class="arch">
+<div class="stack left">
+<button class="node" data-title="GPT · هماهنگ‌کننده" data-desc="نقش هماهنگ‌کننده برای شکستن درخواست به وظایف، تعیین ترتیب اجرا و جمع‌بندی خروجی‌ها تعریف شده است. مسیر Gisoo برای درخواست ابری پشت تأیید جداگانه هر اجرا قرار دارد."><b>GPT / COORDINATOR</b><small>هماهنگی و برنامه‌ریزی</small><span class="state">مسیر پیکربندی‌شده · اجرای ابری قفل</span></button>
+<button class="node" data-title="CLAUDE · بازبین فنی" data-desc="عامل Claude برای نقد، بازبینی فنی و یافتن نقص‌ها در تیم تعریف شده است. اتصال از مسیر Gisoo قابل انتخاب است؛ هر درخواست ابری نیازمند تأیید همان اجراست."><b>CLAUDE</b><small>بازبینی و نقد فنی</small><span class="state">مسیر پیکربندی‌شده · اجرای ابری قفل</span></button>
+<button class="node" data-title="GEMINI · پژوهشگر" data-desc="عامل Gemini برای تحقیق و تحلیل در تیم تعریف شده است. مدل پیش‌فرض کم‌هزینه‌تر انتخاب شده؛ اجرای واقعی نیازمند تأیید ابری و مجوز مدل است."><b>GEMINI</b><small>تحقیق و تحلیل</small><span class="state">مسیر پیکربندی‌شده · اجرای ابری قفل</span></button>
+</div>
+<div class="core-wrap"><div class="core"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="pulse"></div><div class="pulse p2"></div><div class="core-center"><div><strong>MORI</strong><small>AI BRIDGE CORE</small></div></div><div class="flow-label">ORCHESTRATION · ROUTING · CONTROL</div></div></div>
+<div class="stack right">
+<button class="node" data-title="TARS · اپراتور محلی" data-desc="TARS از طریق لایه MCP و ابزارهای دسکتاپ به عملیات مجاز محلی دسترسی می‌گیرد. دسترسی عملیاتی باید با کنترل مجوز و تأیید کاربر محدود بماند."><b>TARS</b><small>اپراتور دسکتاپ و ابزارها</small><span class="state">اتصال ابزار محلی</span></button>
+<button class="node" data-title="OLLAMA · مدل محلی" data-desc="Ollama مسیر اجرای مدل روی خود لپ‌تاپ را فراهم می‌کند. این مسیر برای کاهش هزینه ابری مفید است اما باید با محدودیت RAM چهار گیگابایتی سازگار بماند."><b>OLLAMA / LOCAL</b><small>استنتاج محلی و کم‌هزینه</small><span class="state">نصب‌شده · مدل/بار نیازمند پایش</span></button>
+<button class="node" data-title="GISOO · درگاه ارائه‌دهنده" data-desc="Gisoo مسیر اتصال مدل‌های ابری GPT، Claude و Gemini است. دروازهٔ پرداخت دائمی بسته است و فقط تأیید صریح برای هر اجرای مشخص می‌تواند یک نوبت را مجاز کند."><b>GISOO GATEWAY</b><small>درگاه مدل‌های ابری</small><span class="state">تأیید هر اجرا الزامی</span></button>
+</div>
+</div>
+<div class="lower">
+<div class="layer"><b>01 · ROUTER</b><p>انتخاب ارائه‌دهنده و مدل مناسب برای هر نقش</p></div>
+<div class="layer"><b>02 · TEAM ENGINE</b><p>تقسیم کار، اجرای نقش‌ها و جمع‌بندی تیمی</p></div>
+<div class="layer"><b>03 · MCP BRIDGE</b><p>اتصال ابزارهای محلی و رابط‌های عملیاتی</p></div>
+<div class="layer"><b>04 · SAFETY GATES</b><p>تأیید اجرا، محدودیت هزینه و کنترل دسترسی</p></div>
+</div>
+<div class="detail" id="detail" aria-live="polite"><h4>برای بررسی یک بخش انتخاب کن</h4><p>روی هر عامل در نقشه بزن تا نقش و وضعیت مستندشدهٔ آن را ببینی.</p></div>
+<div class="legend"><span><i class="dot"></i>هسته و مسیرهای ارتباطی</span><span>🟢 پیکربندی یا اتصال محلی ثبت‌شده</span><span>🟡 اجرای ابری نیازمند تأیید</span></div>
+</section>
+<div class="section-title"><h3>02 / مفصل‌های اصلی ارتباطی</h3><span>END-TO-END FLOW</span></div>
+<section class="canvas"><div class="flow">
+<div class="step"><b>درخواست کاربر</b><small>هدف و محدودیت‌ها</small></div>
+<div class="step"><b>هماهنگ‌کننده</b><small>شکستن کار به وظایف</small></div>
+<div class="step"><b>مسیریاب مدل</b><small>انتخاب نقش و ارائه‌دهنده</small></div>
+<div class="step"><b>عامل‌ها و ابزارها</b><small>GPT · Claude · Gemini · TARS</small></div>
+<div class="step"><b>بازبینی و پاسخ</b><small>کنترل خروجی و تحویل</small></div>
+</div></section>
+<div class="section-title"><h3>03 / لایه‌های زیرساختی</h3><span>CORE SUBSYSTEMS</span></div>
+<section class="status-grid">
+<div class="status"><b>حافظه و زمینه</b><span>ثبت وضعیت مأموریت، تاریخچه و اطلاعات موردنیاز عامل‌ها؛ اتصال زنده و یکپارچگی کامل باید جداگانه آزموده شود.</span><div class="pill info">نیازمند آزمون یکپارچه</div></div>
+<div class="status"><b>کنترل اجرا و صف</b><span>برنامه‌ریزی گام‌ها، توقف امن، جلوگیری از اجرای ناخواسته و ثبت نتیجه عملیات.</span><div class="pill info">منطق و تست‌های آفلاین ثبت‌شده</div></div>
+<div class="status"><b>امنیت و هزینه</b><span>عدم نمایش کلیدها، تأیید هر اجرای ابری و جداسازی ویترین عمومی از سیستم محلی.</span><div class="pill warn">دروازه ابری بسته</div></div>
+</section>
+<div class="section-title"><h3>04 / وضعیت تأییدشدهٔ آخرین گزارش</h3><span>NOT A LIVE TELEMETRY FEED</span></div>
+<section class="status-grid">
+<div class="status"><b>هسته و موتور تیم</b><span>ساختار تیم و منوی اجرای سه‌مدلی پیاده‌سازی و با تست‌های آفلاین بررسی شده است.</span><div class="pill">تست آفلاین موفق</div></div>
+<div class="status"><b>مدل‌های ابری از طریق Gisoo</b><span>مسیرهای GPT، Claude و Gemini پیکربندی شده‌اند؛ تست تیمی زندهٔ کامل هنوز انجام نشده است.</span><div class="pill warn">تأیید اجرای موردی</div></div>
+<div class="status"><b>داشبورد و ابزار محلی</b><span>پنل محلی و اتصال خواندنی aiBridgeLocal قبلاً پاسخ موفق داده‌اند؛ این صفحه به آن‌ها متصل نیست.</span><div class="pill">اتصال خواندنی ثبت‌شده</div></div>
+</section>
+<footer class="footer">MORI AI BRIDGE · PUBLIC ARCHITECTURE VIEW · NO API KEYS · NO LOCAL RUNTIME CONNECTION</footer>
+</main>
+<script>
+document.querySelectorAll('.node').forEach(function(node){node.addEventListener('click',function(){document.querySelectorAll('.node').forEach(function(n){n.classList.remove('active')});node.classList.add('active');document.getElementById('detail').innerHTML='<h4>'+node.dataset.title+'</h4><p>'+node.dataset.desc+'</p>'})});
+</script>
+</body></html>
