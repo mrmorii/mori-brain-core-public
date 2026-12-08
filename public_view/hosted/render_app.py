@@ -76,8 +76,32 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(200, {"ok": True})
         if self.path == "/api/public-status":
             if latest is None:
-                return self.send_json(503, {"error": "waiting_for_first_publish"})
-            return self.send_json(200, latest)
+                fallback = {
+                    "schema_version": 1,
+                    "updated_at": datetime.now(timezone.utc).isoformat(),
+                    "engine": "unavailable",
+                    "total_jobs": 0,
+                    "job_counts": {"pending": 0, "running": 0, "waiting_approval": 0, "completed": 0, "failed": 0, "interrupted": 0},
+                    "memory_band": "limited",
+                    "components": {"ollama": "offline", "tars": "offline", "piri": "offline"},
+                    "providers": {},
+                    "data_state": "waiting_for_local_update",
+                }
+                return self.send_json(200, fallback)
+            result = dict(latest)
+            try:
+                updated = datetime.fromisoformat(result["updated_at"].replace("Z", "+00:00"))
+                stale = (datetime.now(timezone.utc) - updated).total_seconds() > 180
+            except Exception:
+                stale = True
+            if stale:
+                result["engine"] = "unavailable"
+                result["components"] = {"ollama": "offline", "tars": "offline", "piri": "offline"}
+                result["providers"] = {key: {"configured": value.get("configured") is True, "available": False, "approval_required": value.get("approval_required") is True} for key, value in result.get("providers", {}).items()}
+                result["data_state"] = "stale_local_snapshot"
+            else:
+                result["data_state"] = "live"
+            return self.send_json(200, result)
         return self.send_json(404, {"error": "not_found"})
     def do_POST(self):
         global latest
