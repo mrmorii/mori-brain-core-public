@@ -395,7 +395,7 @@ footer{border-top:1px solid #ffffff12;padding-top:14px;color:#81988c}
 </svg>
 </div><div class="core-mark" aria-label="MORI monogram"><svg viewBox="0 0 100 100"><path d="M17 72V28l12-8 21 32 21-32 12 8v44H70V43L50 72 30 43v29z" fill="none" stroke="url(#moriCore)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><defs><linearGradient id="moriCore" x1="14" y1="18" x2="87" y2="83"><stop stop-color="#f2fdff"/><stop offset=".42" stop-color="#72d8ff"/><stop offset="1" stop-color="#c5a0ff"/></linearGradient></defs></svg></div>
  </div>
- <div class="galaxy-label">MORI BRAIN CORE<small id="galaxy-status">نمای عمومی و فقط‌خواندنی</small><small id="galaxy-telemetry">پایش وضعیت · به‌روزرسانی خودکار هر ۲۰ ثانیه</small></div>
+ 
 </section>
 <h2 class="section">وضعیت واقعی دستگاه</h2>
 <section class="public-grid" aria-live="polite">
@@ -496,9 +496,7 @@ async function refresh(){
   const isFresh=d.data_state==="live" || (!d.data_state && Number.isFinite(ageSeconds) && ageSeconds<=180);
   $("connection").textContent="اتصال زنده برقرار";
   $("galaxy-core").dataset.state=d.engine==="ready"?"idle":"error";
-  $("galaxy-status").textContent=d.engine==="ready"?"هستهٔ محلی آماده است":"وضعیت هسته: "+stateText(d.engine);
   const running=Number(d.job_counts?.running)||0,waiting=Number(d.job_counts?.waiting_approval)||0;
-  $("galaxy-telemetry").textContent=running+" کار در حال اجرا · "+waiting+" مورد منتظر تأیید · "+(Number(d.total_jobs)||0)+" کار ثبت‌شده";
   setTag("engine-state",stateText(d.engine),d.engine==="ready"?"ok":"warn");
   $("engine-value").textContent=d.engine==="ready"?"موتور محلی آمادهٔ کار است":"موتور در وضعیت "+stateText(d.engine);
   const mem={healthy:["مناسب","ok"],limited:["محدود","warn"],low:["کم","bad"]}[d.memory_band]||["نامشخص",""];
@@ -512,7 +510,6 @@ async function refresh(){
   }
  }catch(error){
   $("connection").textContent="اتصال موقتاً قطع است";
-  $("galaxy-status").textContent="در انتظار اتصال دوباره به هسته";
  }
 }
 refresh();setInterval(refresh,20000);
