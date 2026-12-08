@@ -1,4 +1,5 @@
 """Minimal public status relay for MORI. Public GET; token-protected publisher POST."""
+import hashlib
 import hmac
 import json
 import os
@@ -111,16 +112,31 @@ class Handler(BaseHTTPRequestHandler):
         expected = "Bearer " + TOKEN if TOKEN else ""
         if not TOKEN or not hmac.compare_digest(supplied, expected):
             return self.send_json(401, {"error": "unauthorized"})
+        size_header = self.headers.get("Content-Length", "0")
+        body = b""
         try:
-            size = int(self.headers.get("Content-Length", "0"))
+            size = int(size_header)
             if size < 1 or size > MAX_BODY:
                 return self.send_json(413, {"error": "invalid_size"})
             body = self.rfile.read(size)
+            if len(body) != size:
+                raise ValueError("incomplete request body")
             latest = clean(json.loads(body.decode("utf-8")))
+            digest = hashlib.sha256(body).hexdigest()
+            print("MORI publish accepted:", f"body_bytes={len(body)}", f"sha256={digest}", flush=True)
             return self.send_json(200, {"ok": True, "updated_at": latest["updated_at"]})
         except Exception as exc:
-            # Log only the validation exception; never log request bodies or auth headers.
-            print("MORI publish rejected:", type(exc).__name__, str(exc), flush=True)
+            # Log metadata only; never log request bodies or authorization headers.
+            digest = hashlib.sha256(body).hexdigest() if body else "empty"
+            print(
+                "MORI publish rejected:",
+                type(exc).__name__,
+                str(exc),
+                f"content_length={size_header}",
+                f"body_bytes={len(body)}",
+                f"sha256={digest}",
+                flush=True,
+            )
             return self.send_json(400, {"error": "invalid_payload"})
 
 if __name__ == "__main__":

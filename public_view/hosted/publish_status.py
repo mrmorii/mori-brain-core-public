@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import hashlib
 import json
 import os
 import time
@@ -130,6 +131,7 @@ def publish_once(token: str, *, dry_run: bool = False) -> None:
     encoded = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     if len(encoded) > MAX_PUBLISH_BYTES:
         raise RuntimeError("Sanitized publish payload exceeds size limit.")
+    print("Publish payload:", f"bytes={len(encoded)}", f"sha256={hashlib.sha256(encoded).hexdigest()}", flush=True)
     if dry_run:
         print(json.dumps(payload, ensure_ascii=False, indent=2), flush=True)
         return
