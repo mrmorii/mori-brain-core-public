@@ -346,6 +346,15 @@ footer{border-top:1px solid #ffffff12;padding-top:14px;color:#81988c}
 @media(prefers-reduced-motion:reduce){.galaxy-wrap:before,.galaxy-wrap:after,.neural-cloud,.orbit,.galaxy-agent{animation:none!important}}
 
 
+/* Compact live status panel — public page only */
+.mori-live-panel{margin:7px 0 11px!important;padding:8px 12px!important;gap:2px 10px!important;border-radius:12px!important;box-shadow:0 5px 16px #0003!important}
+.mori-live-head{gap:7px!important}
+.mori-live-head h2{font-size:12px!important;line-height:1.45!important}
+.mori-live-head p{font-size:10px!important;line-height:1.45!important;margin:2px 0 0!important}
+.mori-live-dot{width:7px!important;height:7px!important;flex-basis:7px!important}
+#mori-live-state{font-size:10px!important;padding:2px 7px!important}
+.mori-live-meta{margin-top:3px!important;padding-top:4px!important;font-size:9px!important;line-height:1.5!important}
+@media(max-width:700px){.mori-live-panel{padding:7px 10px!important;gap:2px!important}.mori-live-meta{margin-top:2px!important;padding-top:3px!important}}
 /* Public-only additions: no local controls, task text, IDs or file paths */
 .public-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .public-card .value{font-size:15px;line-height:1.8}
