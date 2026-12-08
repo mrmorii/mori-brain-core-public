@@ -1,4 +1,4 @@
-﻿name: MORI public API keepalive
+name: MORI public API keepalive
 
 on:
   schedule:
