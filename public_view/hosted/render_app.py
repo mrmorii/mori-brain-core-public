@@ -118,7 +118,9 @@ class Handler(BaseHTTPRequestHandler):
             body = self.rfile.read(size)
             latest = clean(json.loads(body.decode("utf-8")))
             return self.send_json(200, {"ok": True, "updated_at": latest["updated_at"]})
-        except Exception:
+        except Exception as exc:
+            # Log only the validation exception; never log request bodies or auth headers.
+            print("MORI publish rejected:", type(exc).__name__, str(exc), flush=True)
             return self.send_json(400, {"error": "invalid_payload"})
 
 if __name__ == "__main__":
