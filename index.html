@@ -415,11 +415,6 @@ footer{border-top:1px solid #ffffff12;padding-top:14px;color:#81988c}
  <article class="card public-card"><div class="cardhead"><b>TARS MCP</b><span class="tag" id="tars-state">—</span></div><div class="value" id="tars-value">—</div></article>
  <article class="card public-card"><div class="cardhead"><b>Piri Desktop</b><span class="tag" id="piri-state">—</span></div><div class="value" id="piri-value">—</div></article>
 </section>
-<h2 class="section">نمای کلی صف وظایف</h2>
-<section class="public-grid" id="job-counts" aria-live="polite"></section>
-<h2 class="section">تیم عامل‌ها و سرویس‌های هوش مصنوعی</h2>
-<section class="public-grid" id="providers" aria-live="polite"></section>
-<div class="public-note">🔒 این داشبورد فقط‌خواندنی است. تنها وضعیت‌های کلی و شمارنده‌های تجمیعی نمایش داده می‌شوند؛ متن درخواست‌ها، عنوان وظایف، شناسه‌ها، مسیر فایل‌ها، کلیدهای API و اطلاعات حساب منتشر نمی‌شوند. هیچ دکمهٔ اجرا یا کنترل لپ‌تاپ در این صفحه وجود ندارد.</div>
 <footer>MORI AI Bridge · Live public command center · به‌روزرسانی خودکار هر ۲۰ ثانیه</footer>
 </main>
 <script>
@@ -528,7 +523,6 @@ async function refresh(){
    setTag(title+"-state",stateText(value),kind);
    $(title+"-value").textContent=stateText(value);
   }
-  renderCounts(d.job_counts||{});renderProviders(d.providers||{});
  }catch(error){
   $("connection").textContent="اتصال موقتاً قطع است";
   setTag("mori-live-state","قطع موقت API","warn");
