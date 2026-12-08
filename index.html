@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><title>MORI AI Bridge | Live Public View</title>
 <style>
 :root{color-scheme:dark;--bg:#070c17;--panel:#111b2c;--line:#263954;--txt:#edf4ff;--muted:#9aabc5;--green:#4dd7a4;--amber:#f3bd65;--red:#ff8585}
@@ -18,7 +18,7 @@
 <div class="note">این صفحه عمومی است و فقط وضعیت‌های کلی را نشان می‌دهد. اجرای فرمان، ارسال درخواست، دسترسی دسکتاپ، شناسه و متن وظایف، کلیدهای API و اطلاعات حساب از این صفحه قابل دسترسی نیستند. فراخوانی ابری همچنان به تأیید مالک نیاز دارد.</div>
 <footer>MORI AI Bridge · Live read-only status · بروزرسانی خودکار هر ۲۰ ثانیه</footer>
 </main><script>
-const API_BASE = "https://RENDER-SERVICE-URL-PENDING";
+const API_BASE = "https://mori-live-status-api.onrender.com";
 const names={local:"مدل محلی",gemini:"Gemini",claude:"Claude",manus:"Manus",gisoo:"Gisoo API",gisoo_claude:"Claude via Gisoo"};
 const fa={online:"فعال",offline:"خاموش",available:"در دسترس",unavailable:"در دسترس نیست",running:"در حال اجرا",stopped:"متوقف",unknown:"نامشخص",ready:"آماده",not_initialized:"راه‌اندازی نشده"};
 function set(id,value,kind){document.getElementById(id).textContent=value;const t=document.getElementById(id+"-tag");if(t){t.textContent=value;t.className="tag "+(kind||"")}}
