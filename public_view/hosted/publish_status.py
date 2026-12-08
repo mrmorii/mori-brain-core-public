@@ -152,7 +152,17 @@ def publish_once(token: str, *, dry_run: bool = False) -> None:
                 raise RuntimeError("Hosted relay rejected the publish request.")
             print("Published sanitized MORI status:", response.status, flush=True)
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"Hosted relay returned HTTP {exc.code}.") from None
+        # Report only the relay's small allowlisted error code; never echo headers or request data.
+        safe_code = ""
+        try:
+            error_doc = json.loads(exc.read(MAX_PUBLISH_BYTES).decode("utf-8"))
+            candidate = error_doc.get("error") if isinstance(error_doc, dict) else None
+            if candidate in {"unauthorized", "invalid_size", "invalid_payload", "not_found"}:
+                safe_code = candidate
+        except (UnicodeDecodeError, json.JSONDecodeError, AttributeError):
+            pass
+        suffix = f" ({safe_code})" if safe_code else ""
+        raise RuntimeError(f"Hosted relay returned HTTP {exc.code}{suffix}.") from None
     except urllib.error.URLError:
         raise RuntimeError("Hosted relay is unreachable.") from None
 
