@@ -355,6 +355,13 @@ footer{border-top:1px solid #ffffff12;padding-top:14px;color:#81988c}
 #mori-live-state{font-size:8px!important;line-height:1.25!important;padding:1px 4px!important;border-radius:5px!important}
 .mori-live-meta{margin-top:1px!important;padding-top:2px!important;font-size:7px!important;line-height:1.25!important}
 @media(max-width:700px){.mori-live-panel{padding:4px 6px!important;gap:1px!important}.mori-live-head{gap:3px!important}.mori-live-head h2{font-size:8px!important}.mori-live-head p{font-size:7px!important}.mori-live-meta{font-size:6px!important;margin-top:1px!important;padding-top:2px!important}#mori-live-state{font-size:7px!important;padding:1px 3px!important}}
+/* Compact public hero: description left, laptop timestamp right */
+.mori-public-hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(145px,auto)!important;align-items:center!important;gap:8px 14px!important;margin:8px 0 10px!important;padding:10px 13px!important;border-radius:12px!important}
+.mori-hero-copy{min-width:0}
+.mori-public-hero h2{font-size:13px!important;line-height:1.45!important;margin:0 0 3px!important}
+.mori-public-hero p{font-size:9px!important;line-height:1.6!important;margin:0!important;max-width:760px}
+.mori-hero-time{font-size:9px!important;line-height:1.5!important;margin:0!important;padding:5px 8px!important;border-right:1px solid #375844!important;max-width:190px}
+@media(max-width:600px){.mori-public-hero{grid-template-columns:minmax(0,1fr) minmax(105px,34%)!important;gap:5px 8px!important;padding:7px 8px!important}.mori-public-hero h2{font-size:10px!important}.mori-public-hero p{font-size:7px!important;line-height:1.45!important}.mori-hero-time{font-size:7px!important;padding:3px 5px!important;max-width:none;overflow-wrap:anywhere}}
 /* Public-only additions: no local controls, task text, IDs or file paths */
 .public-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .public-card .value{font-size:15px;line-height:1.8}
@@ -377,10 +384,10 @@ footer{border-top:1px solid #ffffff12;padding-top:14px;color:#81988c}
  <div class="mori-live-head"><span class="mori-live-dot"></span><div><h2>وضعیت زنده و اتصال عمومی MORI</h2><p id="mori-live-summary">در حال بررسی آخرین همگام‌سازی…</p></div><span class="tag warn" id="mori-live-state">در حال بررسی</span></div>
  <div class="mori-live-meta" id="mori-live-meta">این بخش فقط وضعیت کلی اتصال و زمان آخرین به‌روزرسانی را نمایش می‌دهد.</div>
 </section>
-<section class="hero">
- <h2>مغز زندهٔ MORI · نمای عمومی</h2>
- <p>نمایش زنده و پالایش‌شده از هستهٔ AI Bridge؛ طراحی هم‌راستا با داشبورد اصلی لپ‌تاپ، بدون دسترسی به اجرای فرمان، کنترل دسکتاپ یا داده‌های خصوصی.</p>
- <div class="muted" id="updated">در انتظار دریافت دادهٔ واقعی…</div>
+<section class="hero mori-public-hero">
+ <div class="mori-hero-copy"><h2>مغز زندهٔ MORI · نمای عمومی</h2>
+ <p>نمایش زنده و پالایش‌شده از هستهٔ AI Bridge؛ طراحی هم‌راستا با داشبورد اصلی لپ‌تاپ، بدون دسترسی به اجرای فرمان، کنترل دسکتاپ یا داده‌های خصوصی.</p></div>
+ <div class="muted mori-hero-time" id="updated">در انتظار دریافت دادهٔ واقعی…</div>
 </section>
 <section class="galaxy-wrap" id="galaxy-core" aria-label="هستهٔ کهکشانی متحرک MORI">
  <div class="galaxy-caption"><span class="live-dot"></span> MORI BRAIN · پایش زنده</div>
