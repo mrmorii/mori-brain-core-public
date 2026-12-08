@@ -296,6 +296,9 @@ footer{padding-top:10px;border-top:1px solid #1b3027;line-height:1.8}
 
 /* Hide AI agents/services section on public showcase; keep jobs overview visible. */
 .section:has(+ #providers),#providers{display:none!important}
+
+.mori-live-panel{margin:18px 0 22px;padding:17px 19px;border:1px solid rgba(86,210,177,.38);border-radius:18px;background:linear-gradient(115deg,rgba(13,42,38,.96),rgba(12,21,35,.96));box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.mori-live-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mori-live-head>div{flex:1;min-width:190px}.mori-live-head h2{margin:0;font-size:17px}.mori-live-head p{margin:5px 0 0;color:var(--muted,#a9bdc7);font-size:13px;line-height:1.7}.mori-live-meta{margin-top:11px;color:var(--muted,#a9bdc7);font-size:12px;line-height:1.8}.mori-live-dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:#48d9a5;box-shadow:0 0 14px rgba(72,217,165,.75)}
 </style>
 </head>
 <body>
@@ -308,6 +311,10 @@ footer{padding-top:10px;border-top:1px solid #1b3027;line-height:1.8}
  <h2>مغز زندهٔ MORI · نمای عمومی</h2>
  <p>نمایش زنده و پالایش‌شده از هستهٔ AI Bridge؛ طراحی هم‌راستا با داشبورد اصلی لپ‌تاپ، بدون دسترسی به اجرای فرمان، کنترل دسکتاپ یا داده‌های خصوصی.</p>
  <div class="muted" id="updated">در انتظار دریافت دادهٔ واقعی…</div>
+</section>
+<section class="mori-live-panel" id="mori-live-panel" aria-live="polite">
+ <div class="mori-live-head"><span class="mori-live-dot"></span><div><h2>وضعیت زنده و اتصال عمومی MORI</h2><p id="mori-live-summary">در حال بررسی آخرین همگام‌سازی…</p></div><span class="tag warn" id="mori-live-state">در حال بررسی</span></div>
+ <div class="mori-live-meta" id="mori-live-meta">این بخش فقط وضعیت کلی اتصال و زمان آخرین به‌روزرسانی را نمایش می‌دهد.</div>
 </section>
 <section class="galaxy-wrap" id="galaxy-core" aria-label="هستهٔ کهکشانی متحرک MORI">
  <div class="galaxy-caption"><span class="live-dot"></span> MORI BRAIN · پایش زنده</div>
@@ -443,6 +450,11 @@ async function refresh(){
   if(!response.ok)throw new Error("HTTP "+response.status);
   const d=await response.json();
   $("connection").textContent="اتصال زنده برقرار";
+  const ageSeconds=Math.max(0,(Date.now()-new Date(d.updated_at).getTime())/1000);
+  const isFresh=d.data_state==="live" || (!d.data_state && Number.isFinite(ageSeconds) && ageSeconds<=180);
+  setTag("mori-live-state",isFresh?"داده تازه":"داده قدیمی / منتظر همگام‌سازی",isFresh?"ok":"warn");
+  $("mori-live-summary").textContent=isFresh?"دریافت وضعیت عمومی برقرار است؛ آخرین داده تازه است.":"سایت عمومی در دسترس است، اما دادهٔ دستگاه تازه نیست.";
+  $("mori-live-meta").textContent="آخرین گزارش لپ‌تاپ: "+new Date(d.updated_at).toLocaleString("fa-IR")+" · وضعیت داده: "+(d.data_state|| (ageSeconds<=180?"live":"stale"));
   $("updated").textContent="آخرین گزارش لپ‌تاپ: "+new Date(d.updated_at).toLocaleString("fa-IR");
   $("galaxy-core").dataset.state=d.engine==="ready"?"idle":"error";
   $("galaxy-status").textContent=d.engine==="ready"?"هستهٔ محلی آماده است":"وضعیت هسته: "+stateText(d.engine);
@@ -462,6 +474,9 @@ async function refresh(){
   renderCounts(d.job_counts||{});renderProviders(d.providers||{});
  }catch(error){
   $("connection").textContent="اتصال موقتاً قطع است";
+  setTag("mori-live-state","قطع موقت API","warn");
+  $("mori-live-summary").textContent="صفحهٔ عمومی پابرجاست؛ سرویس وضعیت زنده فعلاً پاسخ نمی‌دهد.";
+  $("mori-live-meta").textContent="برای دریافت دادهٔ تازه، اتصال API باید دوباره برقرار شود.";
   $("galaxy-status").textContent="در انتظار اتصال دوباره به هسته";
  }
 }
