@@ -1,0 +1,12 @@
+﻿services:
+  - type: web
+    name: mori-live-status-api
+    runtime: python
+    rootDir: public_view/hosted
+    plan: free
+    buildCommand: python -m py_compile render_app.py
+    startCommand: python render_app.py
+    healthCheckPath: /health
+    envVars:
+      - key: MORI_PUBLISH_TOKEN
+        sync: false
