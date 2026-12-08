@@ -301,8 +301,44 @@ footer{padding-top:10px;border-top:1px solid #1b3027;line-height:1.8}
  <div class="brand"><div class="logo" aria-hidden="true">M</div><div><h1>MORI AI Bridge</h1><div class="muted">مرکز فرمان هوشمند · نمای عمومی زنده</div></div></div>
  <span class="pill" id="connection">در حال اتصال…</span>
 </header>
-
-
+<section class="hero">
+ <h2>مغز زندهٔ MORI · نمای عمومی</h2>
+ <p>نمایش زنده و پالایش‌شده از هستهٔ AI Bridge؛ طراحی هم‌راستا با داشبورد اصلی لپ‌تاپ، بدون دسترسی به اجرای فرمان، کنترل دسکتاپ یا داده‌های خصوصی.</p>
+ <div class="muted" id="updated">در انتظار دریافت دادهٔ واقعی…</div>
+</section>
+<section class="galaxy-wrap" id="galaxy-core" aria-label="هستهٔ کهکشانی متحرک MORI">
+ <div class="galaxy-caption"><span class="live-dot"></span> MORI BRAIN · پایش زنده</div>
+ <canvas class="galaxy-field" id="galaxy-field" aria-hidden="true"></canvas>
+ <div class="galaxy-agents" aria-hidden="true">
+  <span class="galaxy-agent">GPT</span><span class="galaxy-agent">CL</span><span class="galaxy-agent">GM</span><span class="galaxy-agent">KM</span><span class="galaxy-agent">MN</span><span class="galaxy-agent">PI</span><span class="galaxy-agent">TARS</span>
+ </div>
+ <div class="galaxy-core" aria-hidden="true">
+  <div class="orbit"><i class="orbit-dot"></i></div><div class="orbit two"><i class="orbit-dot"></i></div><div class="orbit three"><i class="orbit-dot"></i></div>
+  <div class="neural-cloud" aria-label="مدل گرافیکی مغز با دو نیم‌کره و شیارهای قشری">
+<svg class="brain-anatomy" viewBox="0 0 360 250" role="img" aria-label="مغز با چین‌خوردگی‌های قابل مشاهده">
+<defs>
+ <radialGradient id="brainFill" cx="38%" cy="28%" r="78%"><stop offset="0" stop-color="#e7f6fb"/><stop offset=".22" stop-color="#9bc5d8"/><stop offset=".55" stop-color="#557f9d"/><stop offset="1" stop-color="#26334e"/></radialGradient>
+ <linearGradient id="brainRidge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0fbff"/><stop offset=".42" stop-color="#a8d7e9"/><stop offset="1" stop-color="#7186ad"/></linearGradient>
+ <filter id="brainShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="7"/></filter>
+ <clipPath id="brainClip"><path d="M180 31 C163 12 135 14 120 29 C96 18 73 31 68 52 C43 55 31 78 43 99 C24 116 34 143 51 153 C43 178 63 196 85 194 C96 216 122 222 143 207 C157 221 173 213 180 201 C187 213 203 221 217 207 C238 222 264 216 275 194 C297 196 317 178 309 153 C326 143 336 116 317 99 C329 78 317 55 292 52 C287 31 264 18 240 29 C225 14 197 12 180 31Z"/></clipPath>
+</defs>
+<path d="M180 31 C163 12 135 14 120 29 C96 18 73 31 68 52 C43 55 31 78 43 99 C24 116 34 143 51 153 C43 178 63 196 85 194 C96 216 122 222 143 207 C157 221 173 213 180 201 C187 213 203 221 217 207 C238 222 264 216 275 194 C297 196 317 178 309 153 C326 143 336 116 317 99 C329 78 317 55 292 52 C287 31 264 18 240 29 C225 14 197 12 180 31Z" fill="#6ba6c5" opacity=".35" filter="url(#brainShadow)" transform="translate(0 8)"/>
+<path d="M180 31 C163 12 135 14 120 29 C96 18 73 31 68 52 C43 55 31 78 43 99 C24 116 34 143 51 153 C43 178 63 196 85 194 C96 216 122 222 143 207 C157 221 173 213 180 201 C187 213 203 221 217 207 C238 222 264 216 275 194 C297 196 317 178 309 153 C326 143 336 116 317 99 C329 78 317 55 292 52 C287 31 264 18 240 29 C225 14 197 12 180 31Z" fill="url(#brainFill)" stroke="#d7f4ff" stroke-width="3"/>
+<g clip-path="url(#brainClip)" fill="none" stroke="url(#brainRidge)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+ <path d="M173 38 C153 26 133 36 137 52 C140 64 160 60 160 77 C160 91 140 92 128 81 C113 67 91 73 91 91 C91 108 112 112 126 104 C143 95 158 108 151 123 C144 139 121 132 112 147 C101 164 118 181 136 172 C151 165 159 151 172 158"/>
+ <path d="M169 45 C151 49 151 63 166 70 C180 77 176 91 160 97 C144 103 151 119 165 125 C179 132 172 148 158 158 C145 169 157 188 176 185"/>
+ <path d="M187 38 C207 26 227 36 223 52 C220 64 200 60 200 77 C200 91 220 92 232 81 C247 67 269 73 269 91 C269 108 248 112 234 104 C217 95 202 108 209 123 C216 139 239 132 248 147 C259 164 242 181 224 172 C209 165 201 151 188 158"/>
+ <path d="M191 45 C209 49 209 63 194 70 C180 77 184 91 200 97 C216 103 209 119 195 125 C181 132 188 148 202 158 C215 169 203 188 184 185"/>
+ <path d="M83 58 C96 50 108 55 110 67 M61 105 C76 96 87 103 87 116 M73 159 C87 147 99 151 101 164 M120 198 C128 185 142 186 151 198"/>
+ <path d="M277 58 C264 50 252 55 250 67 M299 105 C284 96 273 103 273 116 M287 159 C273 147 261 151 259 164 M240 198 C232 185 218 186 209 198"/>
+</g>
+<path d="M180 31 C176 63 184 88 179 111 C175 137 184 165 180 201" fill="none" stroke="#1b3653" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+<path d="M180 31 C163 12 135 14 120 29 C96 18 73 31 68 52 C43 55 31 78 43 99 C24 116 34 143 51 153 C43 178 63 196 85 194 C96 216 122 222 143 207 C157 221 173 213 180 201 C187 213 203 221 217 207 C238 222 264 216 275 194 C297 196 317 178 309 153 C326 143 336 116 317 99 C329 78 317 55 292 52 C287 31 264 18 240 29 C225 14 197 12 180 31Z" fill="none" stroke="#dff7ff" stroke-width="2.4" opacity=".85"/>
+</svg>
+</div><div class="core-mark" aria-label="MORI monogram"><svg viewBox="0 0 100 100"><path d="M17 72V28l12-8 21 32 21-32 12 8v44H70V43L50 72 30 43v29z" fill="none" stroke="url(#moriCore)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><defs><linearGradient id="moriCore" x1="14" y1="18" x2="87" y2="83"><stop stop-color="#f2fdff"/><stop offset=".42" stop-color="#72d8ff"/><stop offset="1" stop-color="#c5a0ff"/></linearGradient></defs></svg></div>
+ </div>
+ <div class="galaxy-label">MORI BRAIN CORE<small id="galaxy-status">نمای عمومی و فقط‌خواندنی</small><small id="galaxy-telemetry">پایش وضعیت · به‌روزرسانی خودکار هر ۲۰ ثانیه</small></div>
+</section>
 <h2 class="section">وضعیت واقعی دستگاه</h2>
 <section class="public-grid" aria-live="polite">
  <article class="card public-card"><div class="cardhead"><b>موتور وظایف</b><span class="tag" id="engine-state">—</span></div><div class="value" id="engine-value">در انتظار داده</div></article>
@@ -312,18 +348,92 @@ footer{padding-top:10px;border-top:1px solid #1b3027;line-height:1.8}
  <article class="card public-card"><div class="cardhead"><b>TARS MCP</b><span class="tag" id="tars-state">—</span></div><div class="value" id="tars-value">—</div></article>
  <article class="card public-card"><div class="cardhead"><b>Piri Desktop</b><span class="tag" id="piri-state">—</span></div><div class="value" id="piri-value">—</div></article>
 </section>
-
-
+<h2 class="section">نمای کلی صف وظایف</h2>
+<section class="public-grid" id="job-counts" aria-live="polite"></section>
+<h2 class="section">تیم عامل‌ها و سرویس‌های هوش مصنوعی</h2>
+<section class="public-grid" id="providers" aria-live="polite"></section>
 <div class="public-note">🔒 این داشبورد فقط‌خواندنی است. تنها وضعیت‌های کلی و شمارنده‌های تجمیعی نمایش داده می‌شوند؛ متن درخواست‌ها، عنوان وظایف، شناسه‌ها، مسیر فایل‌ها، کلیدهای API و اطلاعات حساب منتشر نمی‌شوند. هیچ دکمهٔ اجرا یا کنترل لپ‌تاپ در این صفحه وجود ندارد.</div>
 <footer>MORI AI Bridge · Live public command center · به‌روزرسانی خودکار هر ۲۰ ثانیه</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-;
+(function(){
+ const canvas=$('galaxy-field');if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+ let w=0,h=0,raf=0,last=0,particles=[];
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){
+  const r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,1.25);
+  w=Math.max(1,r.width);h=Math.max(1,r.height);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.max(72,Math.min(84,Math.round(w/10)));
+  particles=Array.from({length:count},()=>({x:w*.5+(Math.random()-.5)*Math.min(w*.62,440),y:h*.5+(Math.random()-.5)*h*.72,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.31,r:1+Math.random()*1.55,p:Math.random()*6.28}));
+ }
+ function frame(t){
+  if(t-last<25){raf=requestAnimationFrame(frame);return}last=t;
+  ctx.clearRect(0,0,w,h);
+  const active=$('galaxy-core').dataset.state==='working';
+  const cx=w/2,cy=h*.49,reach=Math.min(w*.38,175);
+  const glow=ctx.createRadialGradient(cx,cy,2,cx,cy,reach*1.35);
+  glow.addColorStop(0,active?'rgba(35,228,180,.25)':'rgba(28,190,154,.18)');
+  glow.addColorStop(1,'rgba(2,10,12,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+  for(let i=0;i<particles.length;i++){
+   const a=particles[i];
+   if(!reduce){a.x+=a.vx*(active?1.9:1.35);a.y+=a.vy*(active?1.9:1.35);a.p+=.032}
+   if(a.x<0)a.x=w;if(a.x>w)a.x=0;if(a.y<0)a.y=h;if(a.y>h)a.y=0;
+   for(let j=i+1;j<particles.length;j++){
+    const b=particles[j],dx=a.x-b.x,dy=a.y-b.y,dist=Math.hypot(dx,dy);
+    if(dist<142){ctx.strokeStyle='rgba(49,232,185,'+((1-dist/142)*.43)+')';ctx.lineWidth=.85;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+   }
+   const pulse=.62+.38*Math.sin(a.p);
+   ctx.beginPath();ctx.arc(a.x,a.y,a.r*pulse,0,Math.PI*2);
+   ctx.fillStyle=active?'rgba(89,238,199,.96)':'rgba(64,211,170,.82)';ctx.fill();
+  }
+  // Neural filaments form the core; no heavy 3D orbit renderer is used.
+  if(!reduce)raf=requestAnimationFrame(frame);
+ }
+ resize();window.addEventListener('resize',resize,{passive:true});
+ if(reduce){frame(0)}else{raf=requestAnimationFrame(frame)}
+})();
 const API_BASE="https://mori-live-status-api.onrender.com";
 const labels={ready:"آماده",unavailable:"در دسترس نیست",online:"فعال",offline:"خاموش",available:"در دسترس",running:"در حال اجرا",stopped:"متوقف",unknown:"نامشخص",not_initialized:"راه‌اندازی نشده"};
+const providerNames={local:"مدل محلی",gemini:"Gemini",claude:"Claude",manus:"Manus",gisoo:"Gisoo API",gisoo_claude:"Claude via Gisoo"};
+const countNames={pending:"در انتظار",running:"در حال اجرا",waiting_approval:"منتظر تأیید",completed:"تکمیل‌شده",failed:"ناموفق",interrupted:"متوقف‌شده"};
 function stateText(v){return labels[v]||"نامشخص"}
 function setTag(id,text,kind){const el=$(id);el.textContent=text;el.className="tag "+(kind||"")}
+function makeCard(title,status,detail,kind=""){
+ const card=document.createElement("article");card.className="card public-card";
+ const head=document.createElement("div");head.className="cardhead";
+ const name=document.createElement("b");name.textContent=title;
+ const tag=document.createElement("span");tag.className="tag "+kind;tag.textContent=status;
+ head.append(name,tag);
+ const body=document.createElement("div");body.className="value";body.textContent=detail;
+ card.append(head,body);return card;
+}
+function renderCounts(counts){
+ const box=$("job-counts");box.replaceChildren();
+ const order=["pending","running","waiting_approval","completed","failed","interrupted"];
+ for(const key of order){
+  const n=Number.isInteger(counts?.[key])?counts[key]:0;
+  const kind=key==="completed"?"ok":key==="failed"?"bad":(key==="running"||key==="waiting_approval")?"warn":"";
+  const card=makeCard(countNames[key],String(n),"مورد در صف کلی",kind);
+  const number=document.createElement("div");number.className="metric-number";number.textContent=String(n);
+  card.replaceChild(number,card.lastChild);box.append(card);
+ }
+}
+function renderProviders(providers){
+ const box=$("providers");box.replaceChildren();
+ for(const key of Object.keys(providerNames)){
+  const item=providers?.[key]||{};
+  const configured=item.configured===true,available=item.available===true,approval=item.approval_required===true;
+  const status=available?"قابل دسترسی":approval?"نیازمند تأیید":configured?"پیکربندی‌شده":"پیکربندی نشده";
+  const kind=available?"ok":approval?"warn":"";
+  const detail=available?"سرویس در دسترس است":approval?"برای استفاده نیازمند تأیید مالک":configured?"تنظیم شده؛ اکنون در دسترس نیست":"هنوز پیکربندی نشده";
+  box.append(makeCard(providerNames[key],status,detail,kind));
+ }
+}
 async function refresh(){
  try{
   const response=await fetch(API_BASE+"/api/public-status",{cache:"no-store",mode:"cors"});
@@ -331,6 +441,10 @@ async function refresh(){
   const d=await response.json();
   $("connection").textContent="اتصال زنده برقرار";
   $("updated").textContent="آخرین گزارش لپ‌تاپ: "+new Date(d.updated_at).toLocaleString("fa-IR");
+  $("galaxy-core").dataset.state=d.engine==="ready"?"idle":"error";
+  $("galaxy-status").textContent=d.engine==="ready"?"هستهٔ محلی آماده است":"وضعیت هسته: "+stateText(d.engine);
+  const running=Number(d.job_counts?.running)||0,waiting=Number(d.job_counts?.waiting_approval)||0;
+  $("galaxy-telemetry").textContent=running+" کار در حال اجرا · "+waiting+" مورد منتظر تأیید · "+(Number(d.total_jobs)||0)+" کار ثبت‌شده";
   setTag("engine-state",stateText(d.engine),d.engine==="ready"?"ok":"warn");
   $("engine-value").textContent=d.engine==="ready"?"موتور محلی آمادهٔ کار است":"موتور در وضعیت "+stateText(d.engine);
   const mem={healthy:["مناسب","ok"],limited:["محدود","warn"],low:["کم","bad"]}[d.memory_band]||["نامشخص",""];
@@ -342,8 +456,10 @@ async function refresh(){
    setTag(title+"-state",stateText(value),kind);
    $(title+"-value").textContent=stateText(value);
   }
+  renderCounts(d.job_counts||{});renderProviders(d.providers||{});
  }catch(error){
   $("connection").textContent="اتصال موقتاً قطع است";
+  $("galaxy-status").textContent="در انتظار اتصال دوباره به هسته";
  }
 }
 refresh();setInterval(refresh,20000);
