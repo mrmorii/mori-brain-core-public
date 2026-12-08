@@ -1,26 +1,33 @@
 # MORI live status relay
 
-This folder contains a small public read-only status API for the GitHub Pages dashboard.
+A small public read-only status API for the MORI GitHub Pages dashboard.
 
 ## Security model
-- GET /api/public-status exposes only a fixed allowlist of coarse status fields.
-- POST /api/publish requires the secret MORI_PUBLISH_TOKEN as a Bearer token.
-- No job IDs, job text, file paths, commands, API keys, or desktop controls are accepted.
-- The service keeps the latest snapshot in memory. A free Render instance can sleep after 15 minutes without traffic; the laptop publisher below sends a snapshot every 60 seconds while it is running.
+- Public GET `/api/public-status` returns only a fixed allowlist of coarse status fields.
+- POST `/api/publish` requires `Authorization: Bearer <MORI_PUBLISH_TOKEN>`.
+- Job IDs, job text, file paths, commands, API keys, and desktop controls are never accepted or exposed.
+- No secret is stored in this repository.
+- The latest snapshot is held in memory. Keep the laptop publisher running to send a new snapshot every 60 seconds.
 
-## Deploy
-1. Create a free Render account and connect the GitHub repository.
-2. Create a Web Service from this repository; set Root Directory to public_view/hosted.
-3. Choose the Free plan. Build command: python -m py_compile render_app.py
-4. Start command: python render_app.py
-5. Add environment variable MORI_PUBLISH_TOKEN with a long random secret generated locally. Never put it in GitHub or this file.
-6. Deploy. The public API base URL will be the Render onrender.com address.
+## Deploy on Render (free)
+1. Sign in to Render using the GitHub account that owns this repository.
+2. Choose **New → Blueprint** and connect `mrmorii/mori-brain-core-public`.
+3. Select branch `live-status-backend`. Render reads the root `render.yaml`.
+4. Review the service: it must be a single **Free** web service named `mori-live-status-api`. No database or paid add-on is needed.
+5. When prompted for `MORI_PUBLISH_TOKEN`, generate a secret locally with:
+   `python -c "import secrets; print(secrets.token_urlsafe(32))"`
+   Enter that value in Render. Never commit it or send it in chat.
+6. Deploy. Copy the actual `onrender.com` service URL from Render.
 
-## Laptop publisher
-Set these two Windows environment variables in a local PowerShell window:
+## Start the laptop publisher
+Open PowerShell on the laptop and run:
+```powershell
 $env:MORI_PUBLIC_API = "https://YOUR-SERVICE.onrender.com"
-$env:MORI_PUBLISH_TOKEN = "the-same-secret"
-Then run:
+$secure = Read-Host "Paste the MORI_PUBLISH_TOKEN from Render" -AsSecureString
+$env:MORI_PUBLISH_TOKEN = [System.Net.NetworkCredential]::new("", $secure).Password
 python C:\Users\nazanin\ai-bridge\public_view\hosted\publish_status.py
-
+```
 Keep the existing local status server on port 8769 running. Stop the publisher with Ctrl+C.
+
+## Free-tier behavior
+Render free web services sleep after 15 minutes without inbound traffic. The 60-second publisher keeps the service active while the laptop and publisher are running. If the laptop is off long enough for Render to sleep, its in-memory snapshot is cleared; the next publish restores it.

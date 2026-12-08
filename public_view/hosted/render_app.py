@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TOKEN = os.environ.get("MORI_PUBLISH_TOKEN", "")
 MAX_BODY = 8192
-ALLOWED_STATES = {"ready", "unavailable", "online", "offline", "available", "unavailable", "running", "stopped", "unknown", "not_initialized"}
+ALLOWED_STATES = {"ready", "unavailable", "online", "offline", "available", "running", "stopped", "unknown", "not_initialized"}
 PROVIDER_KEYS = {"local", "gemini", "claude", "manus", "gisoo", "gisoo_claude"}
 latest = None
 
@@ -39,9 +39,9 @@ def clean(payload):
     counts = {}
     for key in ("pending", "running", "waiting_approval", "completed", "failed", "interrupted"):
         value = counts_in.get(key, 0)
-        counts[key] = value if isinstance(value, int) and 0 <= value <= 1000000 else 0
+        counts[key] = value if isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 1000000 else 0
     total = payload.get("total_jobs", 0)
-    if not isinstance(total, int) or not 0 <= total <= 1000000:
+    if not isinstance(total, int) or isinstance(total, bool) or not 0 <= total <= 1000000:
         total = 0
     return {
         "schema_version": 1,
