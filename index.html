@@ -360,6 +360,23 @@ footer{border-top:1px solid #ffffff12;padding-top:14px;color:#81988c}
 .public-card{min-height:105px}
 @media(max-width:700px){.public-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){.public-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* MORI minimal brain mode: retain the existing brain only; all motion is event-driven. */
+html,body{width:100%;height:100%;min-height:100%;margin:0;background:#050706!important;overflow:hidden}
+main{width:100%;height:100%;max-width:none;margin:0;padding:0;display:grid;place-items:center}
+main>*:not(#galaxy-core){display:none!important}
+#galaxy-core{width:100%;height:100%;min-height:100svh;margin:0;padding:0;border:0;border-radius:0;background:#050706;box-shadow:none;overflow:hidden;display:grid;place-items:center}
+#galaxy-core:before,#galaxy-core:after{display:none!important;animation:none!important}
+#galaxy-field,.galaxy-caption,.galaxy-agents,.galaxy-agent,.orbit,.core-mark,.galaxy-label{display:none!important;animation:none!important}
+.galaxy-core{position:relative;inset:auto;width:min(94vw,760px);height:min(78svh,560px);max-width:100%;margin:0;transform:none!important;filter:none!important;display:grid;place-items:center}
+.neural-cloud{position:relative!important;inset:auto!important;display:block!important;width:min(78vw,520px);height:min(58vw,370px);max-width:100%;max-height:100%;margin:0;transform:none!important;animation:none!important;filter:drop-shadow(0 8px 18px #3e789b55)!important}
+.neural-cloud:before,.neural-cloud:after{display:none!important;animation:none!important}
+.brain-anatomy{display:block;width:100%;height:100%;overflow:visible}
+#galaxy-core[data-state="working"] .neural-cloud{filter:drop-shadow(0 0 18px #54d9b0aa) brightness(1.13)!important}
+#galaxy-core[data-state="error"] .neural-cloud{filter:drop-shadow(0 0 20px #ff5555aa) sepia(.35) saturate(1.5) hue-rotate(300deg)!important}
+#galaxy-core[data-state="disconnected"],#galaxy-core[data-state="stale"]{border:0;box-shadow:none}
+#galaxy-core[data-state="disconnected"] .neural-cloud,#galaxy-core[data-state="stale"] .neural-cloud{filter:grayscale(.8) brightness(.62)!important}
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 </style>
 </head>
 <body>
@@ -424,6 +441,7 @@ footer{border-top:1px solid #ffffff12;padding-top:14px;color:#81988c}
 <script>
 const $=id=>document.getElementById(id);
 (function(){
+ return; // Canvas particle animation intentionally disabled; real API state drives the brain.
  const canvas=$('galaxy-field');if(!canvas)return;
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
  let w=0,h=0,raf=0,last=0,particles=[];
