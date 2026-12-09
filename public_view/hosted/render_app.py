@@ -44,12 +44,19 @@ def clean(payload):
     total = payload.get("total_jobs", 0)
     if not isinstance(total, int) or isinstance(total, bool) or not 0 <= total <= 1000000:
         total = 0
+    allowed_agents = {"GPT", "Claude", "Gemini", "Kimi", "Manus", "Piri", "TARS", "Local"}
+    agents_in = payload.get("active_agents") if isinstance(payload.get("active_agents"), list) else []
+    active_agents = []
+    for agent in agents_in[:5]:
+        if isinstance(agent, str) and agent in allowed_agents and agent not in active_agents:
+            active_agents.append(agent)
     return {
         "schema_version": 1,
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "engine": engine,
         "total_jobs": total,
         "job_counts": counts,
+        "active_agents": active_agents,
         "memory_band": memory,
         "components": components,
         "providers": providers,

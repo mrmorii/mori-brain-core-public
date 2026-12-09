@@ -110,12 +110,28 @@ def build_public_payload() -> dict:
             "approval_required": item.get("approval_required") is True,
         }
 
+    # Publish only canonical agent labels for currently running jobs; never IDs or titles.
+    allowed_agents = {"GPT", "Claude", "Gemini", "Kimi", "Manus", "Piri", "TARS", "Local"}
+    active_agents = []
+    recent_jobs = jobs.get("recent_jobs", [])
+    if isinstance(recent_jobs, list):
+        for job in recent_jobs:
+            if not isinstance(job, dict) or job.get("status") != "running":
+                continue
+            raw_agent = job.get("agent") or job.get("provider")
+            if isinstance(raw_agent, str):
+                candidate = raw_agent.strip()
+                aliases = {"claude": "Claude", "gemini": "Gemini", "kimi": "Kimi", "manus": "Manus", "piri": "Piri", "tars": "TARS", "local": "Local", "gpt": "GPT"}
+                canonical = aliases.get(candidate.lower())
+                if canonical in allowed_agents and canonical not in active_agents:
+                    active_agents.append(canonical)
     # Explicit allowlist: do not copy any source object wholesale.
     return {
         "schema_version": 1,
         "engine": engine,
         "total_jobs": total_jobs,
         "job_counts": counts,
+        "active_agents": active_agents[:5],
         "memory_band": memory_band,
         "components": {
             "ollama": safe_state(ollama.get("state")),
