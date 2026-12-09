@@ -38,6 +38,10 @@ footer{color:#7385a1;font-size:12px;margin-top:24px}
 .live-dot{display:inline-block;width:7px;height:7px;margin-left:5px;border-radius:50%;background:#65dcb3;box-shadow:0 0 10px #65dcb3;vertical-align:middle}
 .galaxy-wrap[data-state="working"] .live-dot{background:#ffbf68;box-shadow:0 0 12px #ffbf68;animation:agent-glow 1s infinite}
 .galaxy-wrap[data-state="error"] .live-dot{background:#ff8585;box-shadow:0 0 10px #ff8585}
+.galaxy-wrap[data-state="disconnected"],.galaxy-wrap[data-state="stale"]{border-color:#b77b64;box-shadow:0 0 24px #d58b5533,inset 0 0 45px #a95b2418}
+.galaxy-wrap[data-state="disconnected"] .neural-cloud,.galaxy-wrap[data-state="stale"] .neural-cloud{filter:grayscale(.55) brightness(.65)}
+.galaxy-wrap[data-state="error"] .neural-cloud{filter:sepia(.35) saturate(1.7) hue-rotate(315deg) brightness(1.1)}
+.galaxy-wrap[data-state="error"] .live-dot{background:#ff6969;box-shadow:0 0 14px #ff4242;animation:agent-glow .8s infinite}
 .galaxy-core{position:relative;width:min(78vw,330px);height:270px;display:grid;place-items:center;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-7deg);filter:drop-shadow(0 0 24px #258cff55)}
 .neural-cloud{position:absolute;transform:translateZ(32px);transform-style:preserve-3d;width:185px;height:150px;border-radius:48% 52% 43% 57%;background:radial-gradient(ellipse at 35% 35%,#d8f8ff 0,#69caff 13%,#775bff 37%,#241c66 68%,#0a1838 100%);box-shadow:0 0 22px #55bfff,0 0 55px #6b4dff88,inset 0 0 25px #c7f5ff88;animation:brain-pulse 4s ease-in-out infinite}
 .neural-cloud:before,.neural-cloud:after{content:"";position:absolute;inset:10px -9px;border:2px solid #69caff99;border-radius:48% 52% 43% 57%;filter:blur(.3px);transform:rotate(28deg);box-shadow:0 0 17px #42bfff66}
@@ -496,6 +500,7 @@ function renderProviders(providers){
   box.append(makeCard(providerNames[key],status,detail,kind));
  }
 }
+let previousFailedCount=null;
 async function refresh(){
  try{
   const response=await fetch(API_BASE+"/api/public-status",{cache:"no-store",mode:"cors"});
@@ -505,11 +510,17 @@ async function refresh(){
   const isFresh=d.data_state==="live" || (!d.data_state && Number.isFinite(ageSeconds) && ageSeconds<=180);
   $("connection").textContent=isFresh?"دادهٔ تازه دریافت شد":"داده دریافت شد؛ زمان آن قدیمی است";
   $("connection").className="pill";
-  $("galaxy-core").dataset.state=d.engine==="ready"?(isFresh?"idle":"error"):"error";
+  const failedNow=Number(d.job_counts?.failed)||0;
+  const newFailure=previousFailedCount!==null && failedNow>previousFailedCount;
+  previousFailedCount=failedNow;
+  $("galaxy-core").dataset.state=!isFresh?"stale":(newFailure||d.engine!=="ready"?"error":(Number(d.job_counts?.running)>0?"working":"idle"));
   $("updated").textContent="آخرین به‌روزرسانی منبع: "+(Number.isFinite(ageSeconds)?Math.max(0,Math.floor(ageSeconds))+" ثانیه پیش":"زمان نامشخص");
   renderCounts(d.job_counts||{});
   renderProviders(d.providers||{});
   const running=Number(d.job_counts?.running)||0,waiting=Number(d.job_counts?.waiting_approval)||0;
+  const agents=Array.isArray(d.active_agents)?d.active_agents.filter(x=>typeof x==="string").slice(0,5):[];
+  $("galaxy-status").textContent=running>0?"هسته در حال فعالیت است":(d.engine==="ready"?"هسته آماده‌به‌کار":"هشدار هسته");
+  $("galaxy-telemetry").textContent=running+" کار فعال · عامل: "+(agents.length?agents.join("، "):(running?"نامشخص":"هیچ‌کدام"))+" · "+waiting+" مورد منتظر تأیید";
   setTag("engine-state",stateText(d.engine),d.engine==="ready"?"ok":"warn");
   $("engine-value").textContent=d.engine==="ready"?"موتور محلی آمادهٔ کار است":"موتور در وضعیت "+stateText(d.engine);
   const mem={healthy:["مناسب","ok"],limited:["محدود","warn"],low:["کم","bad"]}[d.memory_band]||["نامشخص",""];
@@ -523,6 +534,9 @@ async function refresh(){
   }
  }catch(error){
   $("connection").textContent="اتصال موقتاً قطع است";
+  $("galaxy-core").dataset.state="disconnected";
+  $("galaxy-status").textContent="اتصال API قطع است";
+  $("galaxy-telemetry").textContent="Live data unavailable · reconnecting";
  }
 }
 refresh();setInterval(refresh,20000);
