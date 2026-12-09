@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050a08">
 <meta name="referrer" content="no-referrer">
-<title>MORI NEXUS | Live Command Center</title>
+<title>Morinexus | Live Command Center</title>
 <style>
 
 :root{color-scheme:dark;--bg:#080d18;--panel:#111b2c;--panel2:#0c1422;--line:#263954;--txt:#edf4ff;--muted:#9aabc5;--blue:#77b2ff;--green:#4dd7a4;--amber:#f3bd65;--red:#ff8585}
@@ -38,10 +38,6 @@ footer{color:#7385a1;font-size:12px;margin-top:24px}
 .live-dot{display:inline-block;width:7px;height:7px;margin-left:5px;border-radius:50%;background:#65dcb3;box-shadow:0 0 10px #65dcb3;vertical-align:middle}
 .galaxy-wrap[data-state="working"] .live-dot{background:#ffbf68;box-shadow:0 0 12px #ffbf68;animation:agent-glow 1s infinite}
 .galaxy-wrap[data-state="error"] .live-dot{background:#ff8585;box-shadow:0 0 10px #ff8585}
-.galaxy-wrap[data-state="disconnected"],.galaxy-wrap[data-state="stale"]{border-color:#b77b64;box-shadow:0 0 24px #d58b5533,inset 0 0 45px #a95b2418}
-.galaxy-wrap[data-state="disconnected"] .neural-cloud,.galaxy-wrap[data-state="stale"] .neural-cloud{filter:grayscale(.55) brightness(.65)}
-.galaxy-wrap[data-state="error"] .neural-cloud{filter:sepia(.35) saturate(1.7) hue-rotate(315deg) brightness(1.1)}
-.galaxy-wrap[data-state="error"] .live-dot{background:#ff6969;box-shadow:0 0 14px #ff4242;animation:agent-glow .8s infinite}
 .galaxy-core{position:relative;width:min(78vw,330px);height:270px;display:grid;place-items:center;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-7deg);filter:drop-shadow(0 0 24px #258cff55)}
 .neural-cloud{position:absolute;transform:translateZ(32px);transform-style:preserve-3d;width:185px;height:150px;border-radius:48% 52% 43% 57%;background:radial-gradient(ellipse at 35% 35%,#d8f8ff 0,#69caff 13%,#775bff 37%,#241c66 68%,#0a1838 100%);box-shadow:0 0 22px #55bfff,0 0 55px #6b4dff88,inset 0 0 25px #c7f5ff88;animation:brain-pulse 4s ease-in-out infinite}
 .neural-cloud:before,.neural-cloud:after{content:"";position:absolute;inset:10px -9px;border:2px solid #69caff99;border-radius:48% 52% 43% 57%;filter:blur(.3px);transform:rotate(28deg);box-shadow:0 0 17px #42bfff66}
@@ -287,69 +283,6 @@ footer{padding-top:10px;border-top:1px solid #1b3027;line-height:1.8}
 /* End MORI VISUAL PASS */
 
 
-/* User-requested: hide the AI agents and services section from the local dashboard only. */
-.section:has(+ #agent-grid),#agent-grid{display:none!important}
-
-.mori-live-panel{margin:18px 0 22px;padding:17px 19px;border:1px solid rgba(86,210,177,.38);border-radius:18px;background:linear-gradient(115deg,rgba(13,42,38,.96),rgba(12,21,35,.96));box-shadow:0 12px 34px rgba(0,0,0,.18)}
-.mori-live-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mori-live-head>div{flex:1;min-width:190px}.mori-live-head h2{margin:0;font-size:17px}.mori-live-head p{margin:5px 0 0;color:var(--muted,#a9bdc7);font-size:13px;line-height:1.7}.mori-live-meta{margin-top:11px;color:var(--muted,#a9bdc7);font-size:12px;line-height:1.8}.mori-live-dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:#48d9a5;box-shadow:0 0 14px rgba(72,217,165,.75)}
-
-/* MORI professional finish ? 2026-12-08; no external assets or runtime cost */
-:root{--bg:#070b10;--panel:#101a1d;--panel2:#0b1417;--line:#29413d;--txt:#edf7f2;--muted:#9bb0a7;--green:#72dfb3;--blue:#8bc9e6;--amber:#e4bd79}
-body{background:radial-gradient(ellipse at 50% -18%,#17372d 0,transparent 42%),radial-gradient(ellipse at 100% 40%,#102b2b 0,transparent 34%),#070b10;color:var(--txt)}
-main{max-width:1220px;padding-top:20px}
-.top{padding:5px 0 16px;border-bottom:1px solid #ffffff12;margin-bottom:12px}
-.brand h1{font-size:clamp(18px,2vw,23px);letter-spacing:.35px}
-.logo{border:1px solid #70dcb477;background:linear-gradient(145deg,#173b30,#111f20);box-shadow:0 0 24px #65d9ad18}
-.hero{margin:12px 0 14px;padding:17px 20px;border-radius:16px;background:linear-gradient(110deg,#10251d,#0c1715 65%,#171c19);border-color:#315644;box-shadow:0 10px 28px #0004}
-.hero h2{font-size:clamp(17px,2vw,21px);margin-bottom:4px}
-.hero p{font-size:13px;line-height:1.85}
-.mori-live-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 18px;margin:12px 0 18px;padding:15px 19px;border:1px solid #3a745b;border-radius:16px;background:linear-gradient(112deg,#10271e,#0b1718 70%,#151b1b);box-shadow:0 12px 28px #0004}
-.mori-live-head{min-width:0;gap:12px}
-.mori-live-head>div{min-width:0}
-.mori-live-head h2{font-size:15px;letter-spacing:.1px}
-.mori-live-head p{font-size:12px;line-height:1.7}
-#mori-live-state{justify-self:end}
-.mori-live-meta{grid-column:1/-1;margin-top:5px;padding-top:8px;border-top:1px solid #ffffff12;font-size:11px}
-.galaxy-wrap{min-height:455px;margin:18px 0 27px;border:1px solid #326b55;border-radius:22px;background:radial-gradient(ellipse at 50% 49%,#123b2b 0,#0a1d16 43%,#060b09 100%);box-shadow:0 18px 48px #0007,inset 0 0 75px #3dd99a12}
-.galaxy-wrap:before,.galaxy-wrap:after{opacity:.22}
-.galaxy-wrap[data-state="working"]{border-color:#75e5b7;box-shadow:0 0 28px #37ce9822,inset 0 0 60px #28a97818}
-.galaxy-core{filter:drop-shadow(0 0 28px #52d8a855)}
-.neural-cloud{filter:saturate(.82);box-shadow:0 0 14px #b4f4dc99,0 0 42px #58cda466,0 0 82px #4ba88c33,inset -16px -18px 30px #071a15,inset 10px 8px 22px #effff766}
-.orbit{border-color:#8de5c277;box-shadow:0 0 12px #4bd39b33}
-.orbit.two{border-color:#b4a1dd77}
-.orbit.three{border-color:#e4bd7955}
-.orbit-dot{background:#d5ffec;box-shadow:0 0 9px 3px #63dcae88}
-.galaxy-agent{background:#0d211a;border-color:#4b9b77;color:#d7f6e8;box-shadow:0 0 12px #43bd8a33}
-.galaxy-caption{color:#c6ead9}
-.galaxy-label{background:#07120ee8;border:1px solid #4a8d6c55;border-radius:12px;padding:7px 15px;color:#e8fff3;text-shadow:0 0 14px #4cce9b55}
-.galaxy-label small{color:#a7c7b6}
-h2.section{margin:25px 0 12px;font-size:16px;letter-spacing:.15px}
-.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px}
-.card{border:1px solid #263f36;border-radius:15px;background:linear-gradient(145deg,#101d18,#0b1411);box-shadow:0 9px 24px #0003,inset 0 1px #ffffff08}
-.card:hover{border-color:#4b896b;background:linear-gradient(145deg,#13251c,#0d1813)}
-.tag.ok{color:#8fe3bb;border-color:#3b8060;background:#143023}
-.tag.warn{color:#e5c88c;border-color:#765f37;background:#282114}
-.tag.bad{color:#f0a3a3;border-color:#78444a;background:#291518}
-textarea{background:#080f0c;border-color:#345d49}
-button{background:linear-gradient(130deg,#163a29,#1c4a34);border-color:#4b8967}
-button:hover:not(:disabled){background:linear-gradient(130deg,#20533a,#286548);border-color:#80d9aa}
-#message{background:#0a1710;border-color:#294b38}
-.steps li{background:#0b1710;border-color:#284332}
-.warning{background:#211c12;border-color:#715c32;color:#ead6a5}
-footer{border-top:1px solid #ffffff12;padding-top:14px;color:#81988c}
-@media(max-width:700px){
- main{padding:14px 12px 34px}
- .mori-live-panel{grid-template-columns:minmax(0,1fr);padding:13px 14px;gap:5px}
- #mori-live-state{justify-self:start;margin-right:23px}
- .mori-live-meta{grid-column:1}
- .galaxy-wrap{min-height:365px;margin:14px 0 20px}
- .galaxy-core{transform:rotateX(8deg) rotateY(-5deg) scale(.9)}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr)}.galaxy-wrap{min-height:325px}}
-@media(prefers-reduced-motion:reduce){.galaxy-wrap:before,.galaxy-wrap:after,.neural-cloud,.orbit,.galaxy-agent{animation:none!important}}
-
-
 /* Public-only additions: no local controls, task text, IDs or file paths */
 .public-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
 .public-card .value{font-size:15px;line-height:1.8}
@@ -361,30 +294,28 @@ footer{border-top:1px solid #ffffff12;padding-top:14px;color:#81988c}
 @media(max-width:700px){.public-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){.public-grid{grid-template-columns:minmax(0,1fr)}}
 
-/* MORI minimal brain mode: retain the existing brain only; all motion is event-driven. */
-html,body{width:100%;height:100%;min-height:100%;margin:0;background:#050706!important;overflow:hidden}
-main{width:100%;height:100%;max-width:none;margin:0;padding:0;display:grid;place-items:center}
-main>*:not(#galaxy-core){display:none!important}
-#galaxy-core{width:100%;height:100%;min-height:100svh;margin:0;padding:0;border:0;border-radius:0;background:#050706;box-shadow:none;overflow:hidden;display:grid;place-items:center}
-#galaxy-core:before,#galaxy-core:after{display:none!important;animation:none!important}
-#galaxy-field,.galaxy-caption,.galaxy-agents,.galaxy-agent,.orbit,.core-mark,.galaxy-label{display:none!important;animation:none!important}
-.galaxy-core{position:relative;inset:auto;width:min(94vw,760px);height:min(78svh,560px);max-width:100%;margin:0;transform:none!important;filter:none!important;display:grid;place-items:center}
-.neural-cloud{position:relative!important;inset:auto!important;display:block!important;width:min(78vw,520px);height:min(58vw,370px);max-width:100%;max-height:100%;margin:0;transform:none!important;animation:none!important;filter:drop-shadow(0 8px 18px #3e789b55)!important}
-.neural-cloud:before,.neural-cloud:after{display:none!important;animation:none!important}
-.brain-anatomy{display:block;width:100%;height:100%;overflow:visible}
-#galaxy-core[data-state="working"] .neural-cloud{filter:drop-shadow(0 0 18px #54d9b0aa) brightness(1.13)!important}
-#galaxy-core[data-state="error"] .neural-cloud{filter:drop-shadow(0 0 20px #ff5555aa) sepia(.35) saturate(1.5) hue-rotate(300deg)!important}
-#galaxy-core[data-state="disconnected"],#galaxy-core[data-state="stale"]{border:0;box-shadow:none}
-#galaxy-core[data-state="disconnected"] .neural-cloud,#galaxy-core[data-state="stale"] .neural-cloud{filter:grayscale(.8) brightness(.62)!important}
-*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+/* Hide AI agents/services section on public showcase; keep jobs overview visible. */
+.section:has(+ #providers),#providers{display:none!important}
+
+.mori-live-panel{margin:18px 0 22px;padding:17px 19px;border:1px solid rgba(86,210,177,.38);border-radius:18px;background:linear-gradient(115deg,rgba(13,42,38,.96),rgba(12,21,35,.96));box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.mori-live-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mori-live-head>div{flex:1;min-width:190px}.mori-live-head h2{margin:0;font-size:17px}.mori-live-head p{margin:5px 0 0;color:var(--muted,#a9bdc7);font-size:13px;line-height:1.7}.mori-live-meta{margin-top:11px;color:var(--muted,#a9bdc7);font-size:12px;line-height:1.8}.mori-live-dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:#48d9a5;box-shadow:0 0 14px rgba(72,217,165,.75)}
 </style>
 </head>
 <body>
 <main>
 <header class="top">
- <div class="brand"><div class="logo" aria-hidden="true">M</div><div><h1>MORI NEXUS</h1></div></div>
+ <div class="brand"><div class="logo" aria-hidden="true">M</div><div><h1>Morinexus</h1><div class="muted">مرکز فرمان هوشمند · نمای عمومی زنده</div></div></div>
  <span class="pill" id="connection">در حال اتصال…</span>
 </header>
+<section class="hero">
+ <h2>مغز زندهٔ MORI · نمای عمومی</h2>
+ <p>نمایش زنده و پالایش‌شده از هستهٔ AI Bridge؛ طراحی هم‌راستا با داشبورد اصلی لپ‌تاپ، بدون دسترسی به اجرای فرمان، کنترل دسکتاپ یا داده‌های خصوصی.</p>
+ <div class="muted" id="updated">در انتظار دریافت دادهٔ واقعی…</div>
+</section>
+<section class="mori-live-panel" id="mori-live-panel" aria-live="polite">
+ <div class="mori-live-head"><span class="mori-live-dot"></span><div><h2>وضعیت زنده و اتصال عمومی MORI</h2><p id="mori-live-summary">در حال بررسی آخرین همگام‌سازی…</p></div><span class="tag warn" id="mori-live-state">در حال بررسی</span></div>
+ <div class="mori-live-meta" id="mori-live-meta">این بخش فقط وضعیت کلی اتصال و زمان آخرین به‌روزرسانی را نمایش می‌دهد.</div>
+</section>
 <section class="galaxy-wrap" id="galaxy-core" aria-label="هستهٔ کهکشانی متحرک MORI">
  <div class="galaxy-caption"><span class="live-dot"></span> MORI BRAIN · پایش زنده</div>
  <canvas class="galaxy-field" id="galaxy-field" aria-hidden="true"></canvas>
@@ -416,7 +347,7 @@ main>*:not(#galaxy-core){display:none!important}
 </svg>
 </div><div class="core-mark" aria-label="MORI monogram"><svg viewBox="0 0 100 100"><path d="M17 72V28l12-8 21 32 21-32 12 8v44H70V43L50 72 30 43v29z" fill="none" stroke="url(#moriCore)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><defs><linearGradient id="moriCore" x1="14" y1="18" x2="87" y2="83"><stop stop-color="#f2fdff"/><stop offset=".42" stop-color="#72d8ff"/><stop offset="1" stop-color="#c5a0ff"/></linearGradient></defs></svg></div>
  </div>
-
+ <div class="galaxy-label">MORI BRAIN CORE<small id="galaxy-status">نمای عمومی و فقط‌خواندنی</small><small id="galaxy-telemetry">پایش وضعیت · به‌روزرسانی خودکار هر ۲۰ ثانیه</small></div>
 </section>
 <h2 class="section">وضعیت واقعی دستگاه</h2>
 <section class="public-grid" aria-live="polite">
@@ -427,21 +358,16 @@ main>*:not(#galaxy-core){display:none!important}
  <article class="card public-card"><div class="cardhead"><b>TARS MCP</b><span class="tag" id="tars-state">—</span></div><div class="value" id="tars-value">—</div></article>
  <article class="card public-card"><div class="cardhead"><b>Piri Desktop</b><span class="tag" id="piri-state">—</span></div><div class="value" id="piri-value">—</div></article>
 </section>
-<h2 class="section">جزئیات پیشرفت کارها</h2>
-<section class="public-grid" id="job-counts" aria-live="polite">
- <article class="card public-card"><div class="value">در انتظار دریافت آمار</div></article>
-</section>
-<h2 class="section">وضعیت سرویس‌های هوش مصنوعی</h2>
-<section class="public-grid" id="providers" aria-live="polite">
- <article class="card public-card"><div class="value">در انتظار دریافت وضعیت سرویس‌ها</div></article>
-</section>
-<div class="subtle" id="updated" aria-live="polite">زمان آخرین به‌روزرسانی: هنوز داده‌ای دریافت نشده است</div>
-<footer>MORI NEXUS · Live public command center · به‌روزرسانی خودکار هر ۲۰ ثانیه</footer>
+<h2 class="section">نمای کلی صف وظایف</h2>
+<section class="public-grid" id="job-counts" aria-live="polite"></section>
+<h2 class="section">تیم عامل‌ها و سرویس‌های هوش مصنوعی</h2>
+<section class="public-grid" id="providers" aria-live="polite"></section>
+<div class="public-note">🔒 این داشبورد فقط‌خواندنی است. تنها وضعیت‌های کلی و شمارنده‌های تجمیعی نمایش داده می‌شوند؛ متن درخواست‌ها، عنوان وظایف، شناسه‌ها، مسیر فایل‌ها، کلیدهای API و اطلاعات حساب منتشر نمی‌شوند. هیچ دکمهٔ اجرا یا کنترل لپ‌تاپ در این صفحه وجود ندارد.</div>
+<footer>Morinexus · Live public command center · به‌روزرسانی خودکار هر ۲۰ ثانیه</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 (function(){
- return; // Canvas particle animation intentionally disabled; real API state drives the brain.
  const canvas=$('galaxy-field');if(!canvas)return;
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
  let w=0,h=0,raf=0,last=0,particles=[];
@@ -518,27 +444,22 @@ function renderProviders(providers){
   box.append(makeCard(providerNames[key],status,detail,kind));
  }
 }
-let previousFailedCount=null;
 async function refresh(){
  try{
   const response=await fetch(API_BASE+"/api/public-status",{cache:"no-store",mode:"cors"});
   if(!response.ok)throw new Error("HTTP "+response.status);
   const d=await response.json();
+  $("connection").textContent="اتصال زنده برقرار";
   const ageSeconds=Math.max(0,(Date.now()-new Date(d.updated_at).getTime())/1000);
   const isFresh=d.data_state==="live" || (!d.data_state && Number.isFinite(ageSeconds) && ageSeconds<=180);
-  $("connection").textContent=isFresh?"دادهٔ تازه دریافت شد":"داده دریافت شد؛ زمان آن قدیمی است";
-  $("connection").className="pill";
-  const failedNow=Number(d.job_counts?.failed)||0;
-  const newFailure=previousFailedCount!==null && failedNow>previousFailedCount;
-  previousFailedCount=failedNow;
-  $("galaxy-core").dataset.state=!isFresh?"stale":(newFailure||d.engine!=="ready"?"error":(Number(d.job_counts?.running)>0?"working":"idle"));
-  $("updated").textContent="آخرین به‌روزرسانی منبع: "+(Number.isFinite(ageSeconds)?Math.max(0,Math.floor(ageSeconds))+" ثانیه پیش":"زمان نامشخص");
-  renderCounts(d.job_counts||{});
-  renderProviders(d.providers||{});
+  setTag("mori-live-state",isFresh?"داده تازه":"داده قدیمی / منتظر همگام‌سازی",isFresh?"ok":"warn");
+  $("mori-live-summary").textContent=isFresh?"دریافت وضعیت عمومی برقرار است؛ آخرین داده تازه است.":"سایت عمومی در دسترس است، اما دادهٔ دستگاه تازه نیست.";
+  $("mori-live-meta").textContent="آخرین گزارش لپ‌تاپ: "+new Date(d.updated_at).toLocaleString("fa-IR")+" · وضعیت داده: "+(d.data_state|| (ageSeconds<=180?"live":"stale"));
+  $("updated").textContent="آخرین گزارش لپ‌تاپ: "+new Date(d.updated_at).toLocaleString("fa-IR");
+  $("galaxy-core").dataset.state=d.engine==="ready"?"idle":"error";
+  $("galaxy-status").textContent=d.engine==="ready"?"هستهٔ محلی آماده است":"وضعیت هسته: "+stateText(d.engine);
   const running=Number(d.job_counts?.running)||0,waiting=Number(d.job_counts?.waiting_approval)||0;
-  const agents=Array.isArray(d.active_agents)?d.active_agents.filter(x=>typeof x==="string").slice(0,5):[];
-  $("galaxy-status").textContent=running>0?"هسته در حال فعالیت است":(d.engine==="ready"?"هسته آماده‌به‌کار":"هشدار هسته");
-  $("galaxy-telemetry").textContent=running+" کار فعال · عامل: "+(agents.length?agents.join("، "):(running?"نامشخص":"هیچ‌کدام"))+" · "+waiting+" مورد منتظر تأیید";
+  $("galaxy-telemetry").textContent=running+" کار در حال اجرا · "+waiting+" مورد منتظر تأیید · "+(Number(d.total_jobs)||0)+" کار ثبت‌شده";
   setTag("engine-state",stateText(d.engine),d.engine==="ready"?"ok":"warn");
   $("engine-value").textContent=d.engine==="ready"?"موتور محلی آمادهٔ کار است":"موتور در وضعیت "+stateText(d.engine);
   const mem={healthy:["مناسب","ok"],limited:["محدود","warn"],low:["کم","bad"]}[d.memory_band]||["نامشخص",""];
@@ -550,11 +471,13 @@ async function refresh(){
    setTag(title+"-state",stateText(value),kind);
    $(title+"-value").textContent=stateText(value);
   }
+  renderCounts(d.job_counts||{});renderProviders(d.providers||{});
  }catch(error){
   $("connection").textContent="اتصال موقتاً قطع است";
-  $("galaxy-core").dataset.state="disconnected";
-  $("galaxy-status").textContent="اتصال API قطع است";
-  $("galaxy-telemetry").textContent="Live data unavailable · reconnecting";
+  setTag("mori-live-state","قطع موقت API","warn");
+  $("mori-live-summary").textContent="صفحهٔ عمومی پابرجاست؛ سرویس وضعیت زنده فعلاً پاسخ نمی‌دهد.";
+  $("mori-live-meta").textContent="برای دریافت دادهٔ تازه، اتصال API باید دوباره برقرار شود.";
+  $("galaxy-status").textContent="در انتظار اتصال دوباره به هسته";
  }
 }
 refresh();setInterval(refresh,20000);
